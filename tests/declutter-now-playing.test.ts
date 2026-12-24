@@ -13,10 +13,10 @@ const fixture = `<aside id="Desktop_PanelContainer_Id">
   <div id="skeleton" data-testid="skeleton-section">Loading</div>
   <div id="plugin-lyrics" class="lyrics-npv-card">Extension lyrics</div><div id="SpicyLyricsNPVCard">Current Spicy Lyrics card</div>
   <div id="plugin-loading" class="LoadingLyricsCard">Loading extension lyrics</div>
-  <div id="videos" class="main-nowPlayingView-section l5YdKPM8Ayc0mg7Zy6Gg"><div aria-label="Related music videos">Videos</div></div>
-  <div id="tour" class="main-nowPlayingView-section nhcTY9t3aA49TPoP8ok4">On tour</div>
+  <div id="videos" class="main-nowPlayingView-section main-nowPlayingView-musicVideo"><div aria-label="Related music videos">Videos</div></div>
+  <div id="tour" class="main-nowPlayingView-section"><h2>On tour</h2><a href="/concert/abc"><time>Jan 5</time></a></div>
   <div id="other-card">Other content</div>
-</aside><main><div id="outside" class="main-nowPlayingView-credits Loading LoadingLyricsCard">Unrelated content</div><div id="outside-tour" class="main-nowPlayingView-section nhcTY9t3aA49TPoP8ok4">Other tour list</div><button id="play">Play</button></main>`;
+</aside><main><div id="outside" class="main-nowPlayingView-credits Loading LoadingLyricsCard">Unrelated content</div><div id="outside-tour" class="main-nowPlayingView-section"><a href="/concert/abc">Other tour list</a></div><button id="play">Play</button></main>`;
 const managers: FeatureManager[] = [];
 const supports = vi.fn(() => true);
 function setup(data = new Map<string, string>()) {
@@ -93,8 +93,28 @@ it("toggles related videos and tour cards independently and restores their saved
   await manager.dispose(); const next = setup(data); await next.manager.start();
   expect(hidden("videos")).toBe(false); expect(hidden("tour")).toBe(false); expect(hidden("credits")).toBe(true);
   await next.manager.setOption("declutter-now-playing", "videos", true);
-  document.querySelector("#videos")!.classList.remove("l5YdKPM8Ayc0mg7Zy6Gg");
+  document.querySelector("#videos")!.classList.remove("main-nowPlayingView-musicVideo");
   expect(hidden("videos")).toBe(true);
   await next.manager.setEnabled("declutter-now-playing", false);
   expect(hidden("videos")).toBe(false); expect(styles()).toHaveLength(0);
+});
+
+it("hides Spotify 1.3.14 cards, which have no named credits class or loading test ID", async () => {
+  // Trimmed from the live 1.3.14.3042 panel.
+  document.body.innerHTML = `<aside id="Desktop_PanelContainer_Id"><div>
+    <section id="new-credits"><div><div><h2>Credits</h2><button>Show all</button></div><div>
+      <div data-encore-id="listRow" role="group" aria-labelledby="listrow-title-spotify:artist:15iVAtD3s3FsQR4w1v6M0P">Chief Keef</div>
+      <div data-encore-id="listRow" role="group" aria-labelledby="listrow-title-K. Cozart">K. Cozart</div>
+    </div></div></section>
+    <div id="new-videos" class="main-nowPlayingView-section main-nowPlayingView-musicVideo"><div aria-label="Videos musicales relacionados"></div></div>
+    <div id="new-loading" class="yhXdEOJON0Yn6rcHRSAF" aria-hidden="true"></div>
+    <section id="new-queue"><div class="main-nowPlayingView-queue"><div><div data-encore-id="listRow" aria-labelledby="listrow-title-spotify:track:1h6kgem1ai8vUgO1rZOwfB">Next</div></div></div></section>
+    <section id="other-section"><div><h2>In this video</h2></div></section>
+  </div></aside>
+  <main><section id="outside-artists"><div><div><div data-encore-id="listRow" aria-labelledby="listrow-title-spotify:artist:15iVAtD3s3FsQR4w1v6M0P">Artist</div></div></div></section></main>`;
+  const { manager } = setup(); await manager.start(); await manager.setEnabled("declutter-now-playing", true);
+  for (const id of ["new-credits", "new-videos", "new-loading"]) expect(hidden(id), id).toBe(true);
+  for (const id of ["new-queue", "other-section", "outside-artists"]) expect(hidden(id), id).toBe(false);
+  await manager.setOption("declutter-now-playing", "credits", false);
+  expect(hidden("new-credits")).toBe(false); expect(hidden("new-videos")).toBe(true);
 });

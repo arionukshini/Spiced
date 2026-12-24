@@ -158,6 +158,24 @@ describe("hide icons", () => {
     expect(display("#profile-button")).not.toBe("none");
   });
 
+  it("targets the Spotify 1.3.14 header buttons, which no longer render test IDs", async () => {
+    document.body.innerHTML = `<div class="main-actionButtons">
+      <button id="extension" class="main-actionButtons-button" aria-label="Syncify"></button>
+      <button id="bell" class="main-actionButtons-button" aria-label="What's New"></button>
+      <button id="friends" class="main-actionButtons-button" data-restore-focus-key="buddy_feed" aria-label="Listening activity"></button>
+    </div>`;
+    const { manager } = setup();
+    await manager.start();
+    await manager.setEnabled("hide-icons", true);
+    expect(display("#bell")).toBe("none");
+    expect(display("#friends")).toBe("none");
+    expect(display("#extension")).not.toBe("none");
+
+    await manager.setOption("hide-icons", "whats-new", false);
+    expect(display("#bell")).not.toBe("none");
+    expect(display("#friends")).toBe("none");
+  });
+
   it("injects no stylesheet when every icon choice is off", async () => {
     const { manager } = setup();
     await manager.start();

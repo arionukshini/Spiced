@@ -49,8 +49,8 @@
 <div class="header-probe" aria-label="Header icon validation">
   <span>Header icons · development only</span>
   <button id="fullscreen-tv-button" type="button">TV mode</button>
-  <button data-testid="whats-new-feed-button" class="main-topBar-buddyFeed" aria-label="What's New" type="button">Bell</button>
-  <button data-testid="friend-activity-button" data-restore-focus-key="buddy_feed" class="main-topBar-buddyFeed" aria-label="Listening activity" type="button">Friends</button>
+  <button class="main-actionButtons-button" aria-label="What's New" type="button">Bell</button>
+  <button data-restore-focus-key="buddy_feed" class="main-actionButtons-button" aria-label="Listening activity" type="button">Friends</button>
   <button id="probe-profile" type="button">Profile</button>
   <button id="fullscreen-default-button" type="button">Player fullscreen</button>
 </div>
@@ -62,14 +62,14 @@
 <details class="artwork-probe">
   <summary>Now Playing cards · development only</summary>
   <aside id="Desktop_PanelContainer_Id" style="display:grid;gap:12px;padding:12px;max-width:360px">
-    <div id="npv-videos" class="main-nowPlayingView-section l5YdKPM8Ayc0mg7Zy6Gg"><div aria-label="Related music videos">Related music videos</div></div>
-    <div id="npv-tour" class="main-nowPlayingView-section nhcTY9t3aA49TPoP8ok4">On tour</div>
+    <div id="npv-videos" class="main-nowPlayingView-section main-nowPlayingView-musicVideo"><div aria-label="Related music videos">Related music videos</div></div>
+    <div id="npv-tour" class="main-nowPlayingView-section"><a href="/concert/preview">On tour</a></div>
     <div id="npv-artwork">Artwork and track details stay visible</div>
-    <section id="npv-credits"><div class="main-nowPlayingView-credits"><h2 class="main-nowPlayingView-creditsHeader">Credits</h2></div></section>
+    <section id="npv-credits"><div><div><h2>Credits</h2></div><div><div data-encore-id="listRow" role="group" aria-labelledby="listrow-title-spotify:artist:preview">Preview artist</div></div></div></section>
     <div id="npv-artist" class="main-nowPlayingView-section main-nowPlayingView-aboutArtist">About the artist</div>
     <div id="npv-lyrics" data-testid="lyrics-npv-section">Spotify lyrics</div>
     <section id="npv-queue"><div class="main-nowPlayingView-queue">Next in queue</div></section>
-    <div id="npv-loading" data-testid="skeleton-section">Loading card</div>
+    <div id="npv-loading" class="yhXdEOJON0Yn6rcHRSAF" aria-hidden="true">Loading card</div>
     <div id="npv-plugin-lyrics" class="lyrics-npv-card">Extension lyrics</div>
     <div id="SpicyLyricsNPVCard">Current Spicy Lyrics card</div>
     <div id="npv-plugin-loading" class="LoadingLyricsCard">Extension loading card</div>

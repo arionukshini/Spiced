@@ -65,6 +65,15 @@ describe("round album covers feature", () => {
     expect(document.body.innerHTML).toBe(markup);
   });
 
+  it("rounds Spotify 1.3.14 browse category artwork, which has no named class", async () => {
+    document.body.innerHTML = `<div role="listitem"><a href="/genre/abc"><div style="background-color: rgb(1, 2, 3);"><img id="category"></div></a></div>
+      <div role="listitem"><a href="/album/abc"><div><img id="unrelated"></div></a></div>`;
+    const { manager } = setup();
+    await manager.start();
+    expect(getComputedStyle(document.querySelector("#category")!).borderRadius).toBe("6px");
+    expect(getComputedStyle(document.querySelector("#unrelated")!).borderRadius).not.toBe("6px");
+  });
+
   it("removes its CSS immediately on disable while leaving another feature's stylesheet active", async () => {
     const { manager } = setup();
     await manager.start();

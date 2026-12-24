@@ -1,5 +1,35 @@
 # Validation record
 
+## Spotify 1.3.14 compatibility — December 24, 2026
+
+Tested on Spotify **1.3.14.3042** with Spicetify **2.46.7** on Windows. The previous native record was Spotify 1.3.4.258.
+
+What the Spotify update broke, and the fix:
+
+| Feature | Problem | Fix |
+| --- | --- | --- |
+| Declutter Now Playing: Credits | The card lost its named classes and stayed visible. | Match the panel section containing artist list rows. |
+| Declutter Now Playing: On tour, Related music videos | The generated fallback classes no longer exist. | Match concert links, and the named `main-nowPlayingView-musicVideo` class. |
+| Declutter Now Playing: Loading placeholders | The test ID is no longer rendered. | Match the current placeholder class. |
+| Hide icons: What’s New | The test ID and old button class are gone, so the bell could not be hidden. | Match the current header button class with its label. |
+| Round album covers: category artwork | `x-categoryCard-image` no longer exists. | Match the browse tile structure. |
+
+`npm run check` passed strict typing, **71 tests across ten files**, and the build. Five of those tests fail when run against the previous selectors. `npm run local:apply` completed with existing registrations preserved, and the built and installed bundles matched: `C1A55B8D4316583B6405DB983F469B42D750DA6FEB7CB59F7F63DB6335B7AD49`.
+
+Native checks in the Spotify desktop client, through its developer interface:
+
+- Credits measured 253 px tall with Declutter off, was removed with it on, and followed its own checkbox. Next in queue and the Spicy Lyrics card also hid and returned.
+- TV mode, What’s New and Listening activity hid and returned; an unrelated extension button stayed visible.
+- All 62 browse tiles computed a 6 px radius. Track thumbnails were 3 px, home shortcuts 4 px, main covers 10 px, and library, player and save-menu artwork 50%.
+- Snappier controls changed the control timing token from 150 ms to a 75 ms cap and back.
+- Spinning CD rotated during playback, stopped on pause, and was removed when disabled.
+- THE RITUAL still displayed **17th November 2026** with single separators.
+- A changed What’s New choice survived a full Spotify restart. The original settings were then restored.
+
+The Chromium harness separately confirmed that all selected cards and icons hide and are restored; that is not a native test.
+
+Not established natively: the On tour card and loading placeholders did not appear during testing, and the large Now Playing cover was replaced by a Canvas video. These rely on tests and the installed Spotify source. About the artist and Related music videos were hidden, but an active Marketplace snippet also hides them, so their return could not be seen. Spotify’s right-click **Add to playlist** submenu no longer shows artwork. The What’s New hook relies on Spotify’s English label.
+
 ## Full album date and album separators — November 20, 2026
 
 After the user authorized testing and application, `npm run check` passed strict TypeScript checking, **68 tests across ten files**, and the production build. The bundle is **44,886 bytes**. New coverage includes ordinal suffixes, calendar validity and partial precision, live restoration, delayed headers, navigation and cancellation, persisted preferences, delayed API readiness, readiness timeout and retry, request failure isolation, and separator style ownership. `git diff --check` passed.

@@ -8,7 +8,8 @@
   overflow: hidden !important;
 }
 
-.x-categoryCard-image {
+.x-categoryCard-image,
+[role="listitem"] > a > div[style*="background-color"] > img {
   border-radius: 6px !important;
 }
 
