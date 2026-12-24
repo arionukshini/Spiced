@@ -6,6 +6,15 @@ Spiced is a lightweight, modular quality-of-life extension for Spotify through S
 
 Spiced includes **Snappier controls** and **Round album covers**, plus optional artwork effects, header icon controls, and **Declutter Now Playing**. Every feature has its own persistent switch. Declutter includes individual choices for seven sidebar cards and placeholders. The optional **Orange preview border** demonstration remains off by default.
 
+## Compatibility
+
+| | Tested version |
+| --- | --- |
+| Spotify desktop (Windows) | **1.3.14.3042** |
+| Spicetify CLI | **2.46.7** |
+
+Other versions may work, but some features rely on Spotify's internal page structure and can need updating after a Spotify release. Check your versions in Spotify under **Help → About Spotify**, and with `spicetify -v`.
+
 ## Foundation
 
 - Native Spicetify profile-menu entry and settings modal with a shared SVG chili icon.
